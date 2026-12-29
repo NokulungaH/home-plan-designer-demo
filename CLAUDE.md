@@ -6,13 +6,23 @@ before making changes.
 
 ## Project facts (fill these in for each prospect)
 
-- **Business name:** TODO
-- **Industry / what they do:** TODO
-- **Location / service area:** TODO
-- **Phone / email to display:** TODO (use the business's public details only)
-- **Brand colors:** TODO (hex values; otherwise derive a palette from their logo or storefront)
-- **Tone:** TODO (e.g. warm and local, premium, playful, no-nonsense)
-- **Key goal of the site:** TODO (e.g. get calls, book appointments, show menu)
+- **Business name:** Ipulani (working name, isiZulu for "plan"; no real business behind it yet)
+- **Industry / what they do:** Home plan designer. Visitors pick a house type, floors, rooms, finishes and extras and get a floor plan plus 3D outside views
+- **Location / service area:** South Africa (house types, room minimums and drawing colours are South African)
+- **Phone / email to display:** none given; hello@example.com is a placeholder (index.html and js/main.js)
+- **Brand colors:** taken from council drawing colours: masonry red #b5332b, timber yellow, steel blue, concrete green, ink #17232a
+- **Tone:** plain, helpful, practical
+- **Key goal of the site:** let someone design a home, then print it or email it to a professional
+
+## How the designer works
+
+- `js/plan.js`: house types, limits, wall and roof options, extras (top of file), and the generator that turns choices into rooms, doors, windows and furniture. Units are metres.
+- `js/draw-plan.js`: floor plans and site plan as SVG.
+- `js/gl.js`: small WebGL2 renderer. Brick, tiles, sheeting and so on are painted in the shader, so there are no image files.
+- `js/model.js`: builds the 3D house from the same plan data.
+- `js/main.js`: controls, camera, saved pictures, printing, share links (`#t=family&f=2...`).
+- Files carry `?v=N` in `index.html`. Raise N on every change or returning visitors see the old version.
+- Sizes are starting points, not council-approved designs. Room warnings use the 6 m² room and 30 m² house minimums from SANS 10400-C commentary; check them against the standard before going live.
 
 ## Tech rules
 

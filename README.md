@@ -1,46 +1,10 @@
-# Prospect demo site starter
+# Ipulani: home plan designer (concept demo)
 
-A plain HTML/CSS/JS template for building concept websites for potential clients
-and hosting them on GitHub Pages. There's no build step, so it works as-is.
+Pick a house type (tiny, RDP/BNG, container, family, townhouse, mansion), floors, rooms, walls, roof and extras.
+The page draws a floor plan and site plan, and shows the house in 3D from the front, back, sides and above.
 
-## Structure
+Plain HTML, CSS and JavaScript with no build step. Open `index.html` to run it.
 
-```
-index.html        One-page site: hero, services, about, gallery, reviews, visit, contact
-css/styles.css    All styling. Re-theme via the variables at the top
-js/main.js        Mobile menu and scroll-reveal
-assets/           Favicon; put images in assets/img/
-CLAUDE.md         Instructions Claude Code reads at the start of every session
-robots.txt        Blocks search engines while it's a demo
-.nojekyll         Tells GitHub Pages to serve files untouched
-```
+Live demo: https://nokulungah.github.io/home-plan-designer-demo/
 
-## New prospect in 5 steps
-
-1. **Make the template a GitHub template repo (one time):** push this folder to a repo
-   called e.g. `site-starter`, then go to Settings → check **Template repository**.
-2. **Create the prospect's repo:** on the template's page, click **Use this template →
-   Create a new repository** (name it e.g. `joes-bakery-demo`, Public). Clone it to your computer.
-3. **Fill in `CLAUDE.md`:** the "Project facts" section at the top.
-4. **Build with Claude:** open the folder in the Claude desktop app's **Code** tab and ask,
-   e.g. *"Read CLAUDE.md, then turn this template into a site for this business. Pick a
-   palette and fonts that suit them."* Then iterate. Finish with *"commit and push"*.
-5. **Publish:** in the repo on GitHub go to Settings → Pages → Source: *Deploy from a
-   branch*, Branch: `main` / `(root)` → Save. After a minute it's live at
-   `https://YOUR-USERNAME.github.io/joes-bakery-demo/`.
-
-## Preview locally
-
-Open `index.html` in a browser, or run a tiny server from the folder:
-
-```
-python3 -m http.server 8000
-```
-
-then visit http://localhost:8000.
-
-## When a client signs
-
-Follow the **Going live** checklist at the bottom of `CLAUDE.md` (remove the demo
-banner and `noindex`, swap placeholders for real content, and connect a domain or move
-to Netlify / Vercel / Cloudflare Pages).
+Concept only. The plans are sketches, not council drawings.
