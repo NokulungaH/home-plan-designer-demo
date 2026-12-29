@@ -1,190 +1,185 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business Name | Tagline</title>
-  <meta name="description" content="One-sentence description of the business and where it serves.">
+  <title>Ipulani | Design a home plan and see it in 3D</title>
+  <meta name="description" content="Pick a house type, floors, rooms and extras. Get a floor plan with sizes and see the house from the front, back, sides and above.">
 
   <!-- DEMO ONLY: keeps the concept site out of search engines. Remove when going live. -->
   <meta name="robots" content="noindex, nofollow">
 
-  <meta property="og:title" content="Business Name">
-  <meta property="og:description" content="One-sentence description of the business.">
+  <meta property="og:title" content="Ipulani: design a home plan and see it in 3D">
+  <meta property="og:description" content="From tiny homes and RDP houses to mansions. Floor plan, 3D views and room sizes as you choose.">
   <meta property="og:type" content="website">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=8">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#designer">Skip to the designer</a>
 
   <!-- DEMO ONLY: remove when the client signs -->
-  <div class="demo-banner" role="note">
-    Concept preview designed for Business Name. Not the official site.
-  </div>
+  <div class="demo-banner" role="note">Concept preview. Ipulani is a working name, not a registered business.</div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Business Name home">Business&nbsp;Name</a>
-
+      <a class="logo" href="#top" aria-label="Ipulani home">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M3 29V12L16 3l13 9v17H19v-9h-6v9z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="miter"/></svg>
+        Ipulani
+      </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="visually-hidden">Menu</span>
       </button>
-
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#gallery">Work</a></li>
-          <li><a href="#visit">Visit</a></li>
-          <li><a class="btn btn-small" href="#contact">Get in touch</a></li>
+          <li><a href="#designer">Designer</a></li>
+          <li><a href="#rooms">Room sizes</a></li>
+          <li><a href="#build">Before you build</a></li>
+          <li><a href="#send">Send your plan</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">City, Region</p>
-          <h1>A clear promise about what this business does best.</h1>
-          <p class="lead">One or two sentences that say who it's for and why they should choose it.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">Primary action</a>
-            <a class="btn btn-ghost" href="#services">See services</a>
+    <section class="intro container" id="top">
+      <h1>Design your home plan</h1>
+      <p>Choose a house type, floors and extras. The floor plan and the outside of the house change as you go.</p>
+    </section>
+
+    <section class="designer" id="designer" aria-label="Home plan designer">
+      <form class="controls" id="controls" autocomplete="off">
+        <fieldset>
+          <legend>House type</legend>
+          <div class="types" id="types"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Rooms and size</legend>
+          <div class="row"><span class="row-label" id="lab-floors">Floors</span><div class="seg" id="floors" role="radiogroup" aria-labelledby="lab-floors"></div></div>
+          <div class="row"><span class="row-label" id="lab-beds">Bedrooms</span><div class="stepper" id="beds" role="group" aria-labelledby="lab-beds"></div></div>
+          <div class="row"><span class="row-label" id="lab-baths">Bathrooms</span><div class="stepper" id="baths" role="group" aria-labelledby="lab-baths"></div></div>
+          <div class="row row-size"><label class="row-label" for="size">Room size</label><input type="range" id="size" min="0.85" max="1.3" step="0.05"><output id="size-out" for="size"></output></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Walls and roof</legend>
+          <div class="field"><span class="row-label" id="lab-wall">Built from</span><div class="seg" id="wall" role="radiogroup" aria-labelledby="lab-wall"></div></div>
+          <div class="field"><span class="row-label" id="lab-wallcol">Wall colour</span><div class="swatches" id="wallCol" role="radiogroup" aria-labelledby="lab-wallcol"></div></div>
+          <div class="field"><span class="row-label" id="lab-roof">Roof shape</span><div class="seg" id="roof" role="radiogroup" aria-labelledby="lab-roof"></div></div>
+          <div class="field" id="roof-finish"><span class="row-label" id="lab-fin">Roof cover</span><div class="seg" id="roofFin" role="radiogroup" aria-labelledby="lab-fin"></div></div>
+          <div class="field" id="roof-colour"><span class="row-label" id="lab-roofcol">Roof colour</span><div class="swatches" id="roofCol" role="radiogroup" aria-labelledby="lab-roofcol"></div></div>
+        </fieldset>
+
+        <fieldset><legend>Extras outside</legend><div class="checks" id="extras-out"></div></fieldset>
+        <fieldset><legend>Extras inside</legend><div class="checks" id="extras-in"></div></fieldset>
+      </form>
+
+      <div class="stage" id="stage">
+        <div class="stage-switch seg" role="group" aria-label="Show on screen">
+          <button type="button" data-show="view" aria-pressed="true">Outside</button>
+          <button type="button" data-show="plan" aria-pressed="false">Floor plan</button>
+        </div>
+        <div class="pane pane-view" id="pane-view">
+          <canvas id="view" tabindex="0" role="img" aria-label="3D view of the house. Drag or use the arrow keys to turn it."></canvas>
+          <p class="gl-error" id="gl-error" hidden>The 3D view needs WebGL 2, which this browser does not have switched on. The floor plan still works.</p>
+          <div class="view-tools">
+            <button type="button" class="tool" id="lift" aria-pressed="false">Look inside</button>
+            <button type="button" class="tool" id="spin" aria-pressed="false">Turn slowly</button>
+            <button type="button" class="tool tool-sq" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="tool tool-sq" id="zoom-out" aria-label="Zoom out">&minus;</button>
+          </div>
+          <p class="view-hint">Drag to turn the house</p>
+        </div>
+        <div class="pane pane-plan" id="pane-plan">
+          <div class="plan-tabs" id="plan-tabs" role="tablist" aria-label="Drawings"></div>
+          <div class="plan-sheet" id="plan" role="tabpanel"></div>
+        </div>
+        <div class="views" id="views" role="group" aria-label="Views of the house"></div>
+        <dl class="title-block" id="title-block"></dl>
+        <div class="actions">
+          <button type="button" class="btn" id="print">Print or save as PDF</button>
+          <button type="button" class="btn btn-ghost" id="download">Download drawing</button>
+          <button type="button" class="btn btn-ghost" id="share">Copy link to this design</button>
+          <button type="button" class="btn btn-ghost" id="reset">Start again</button>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="rooms">
+      <h2>Room sizes</h2>
+      <div class="rooms-grid">
+        <div>
+          <ul class="notes" id="notes"></ul>
+          <div class="table-wrap"><table class="schedule" id="schedule"></table></div>
+        </div>
+        <div class="cost">
+          <h3>Rough building cost</h3>
+          <p>Ask a builder for their price per square metre and type it in. We don't guess prices for you.</p>
+          <label for="rate">Builder's price per m² (rand)</label>
+          <input type="number" id="rate" min="0" step="100" inputmode="numeric" placeholder="Type a price">
+          <p class="cost-out" id="cost-out" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="build">
+      <div class="container">
+        <h2>Before you build</h2>
+        <div class="build-grid">
+          <div>
+            <h3>What the wall colours mean</h3>
+            <p>Plans use the colours South African councils ask for on building drawings.</p>
+            <ul class="key">
+              <li><span class="chip chip-masonry"></span>Red: new brick or block walls</li>
+              <li><span class="chip chip-timber"></span>Yellow: new timber</li>
+              <li><span class="chip chip-steel"></span>Blue: new steel, such as containers</li>
+              <li><span class="chip chip-concrete"></span>Green: new concrete, such as patios and porches</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What this plan is for</h3>
+            <p>This is a sketch to help you decide what you want. It is not a council drawing and nobody has checked it for structure, drainage or fire safety.</p>
+            <ol class="steps">
+              <li>Take the printed plan to an architect or draughtsperson who is registered with SACAP.</li>
+              <li>They measure your plot and draw the full building plans.</li>
+              <li>Your council must approve those plans before building starts. Container homes need approval too.</li>
+              <li>New homes must also be enrolled with the NHBRC before building starts.</li>
+            </ol>
           </div>
         </div>
-        <div class="hero-media">
-          <div class="placeholder-img" role="img" aria-label="Hero image placeholder">Hero image</div>
-        </div>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">What we do</p>
-          <h2>Services</h2>
-        </div>
-        <ul class="card-grid">
-          <li class="card reveal">
-            <h3>Service one</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service two</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service three</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section section-alt" id="about">
-      <div class="container split">
-        <div class="placeholder-img reveal" role="img" aria-label="About image placeholder">About image</div>
-        <div class="reveal">
-          <p class="eyebrow">Our story</p>
-          <h2>About Business Name</h2>
-          <p>Use real, public information about the business: how it started, what makes it different, who runs it. Don't invent details.</p>
-          <p>A second short paragraph on values, approach or community.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Recent work</p>
-          <h2>Gallery</h2>
-        </div>
-        <div class="gallery">
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS: real, public reviews only -->
-    <section class="section section-alt" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Kind words</p>
-          <h2>What customers say</h2>
-        </div>
-        <div class="card-grid">
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="section" id="visit">
-      <div class="container split">
-        <div class="reveal">
-          <p class="eyebrow">Find us</p>
-          <h2>Visit</h2>
-          <address>
-            123 Street Name<br>
-            City, Postcode
-          </address>
-          <table class="hours">
-            <caption class="visually-hidden">Opening hours</caption>
-            <tbody>
-              <tr><th scope="row">Mon–Fri</th><td>9:00 – 17:00</td></tr>
-              <tr><th scope="row">Saturday</th><td>10:00 – 14:00</td></tr>
-              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="placeholder-img map reveal" role="img" aria-label="Map placeholder">Map</div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section cta" id="contact">
-      <div class="container cta-inner reveal">
-        <h2>Ready to get started?</h2>
-        <p>Call or email and we'll get back to you within one working day.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="tel:+10000000000">Call 000 000 0000</a>
-          <a class="btn btn-ghost-light" href="mailto:hello@example.com">hello@example.com</a>
-        </div>
-      </div>
+    <section class="section container" id="send">
+      <h2>Send your plan</h2>
+      <p>Email the design to someone who can draw it up properly. The message includes a link that opens this exact house.</p>
+      <p><a class="btn" id="mail" href="mailto:hello@example.com">Email this design</a></p>
+      <p class="muted">[Placeholder: hello@example.com. Add the real email and phone number here.]</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Business Name</p>
-      <p class="muted">Concept site by Your Name</p>
+      <p>&copy; <span id="year"></span> Ipulani</p>
+      <p class="muted">Concept site by NokulungaH</p>
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <div id="print-sheet" aria-hidden="true"></div>
+
+  <script src="js/plan.js?v=8" defer></script>
+  <script src="js/draw-plan.js?v=8" defer></script>
+  <script src="js/gl.js?v=8" defer></script>
+  <script src="js/model.js?v=8" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>
