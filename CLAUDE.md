@@ -9,7 +9,7 @@ before making changes.
 - **Business name:** Ipulani (working name, isiZulu for "plan"; no real business behind it yet)
 - **Industry / what they do:** Home plan designer. Visitors pick a house type, floors, rooms, finishes and extras and get a floor plan plus 3D outside views
 - **Location / service area:** South Africa (house types, room minimums and drawing colours are South African)
-- **Phone / email to display:** none given; hello@example.com is a placeholder (index.html and js/main.js)
+- **Phone / email to display:** none. "Email this design" opens with no recipient, so visitors add their own builder or architect
 - **Brand colors:** taken from council drawing colours: masonry red #b5332b, timber yellow, steel blue, concrete green, ink #17232a
 - **Tone:** plain, helpful, practical
 - **Key goal of the site:** let someone design a home, then print it or email it to a professional

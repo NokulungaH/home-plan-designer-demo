@@ -280,7 +280,7 @@
     $('schedule').innerHTML = h;
     $('notes').innerHTML = plan.notes.map((n) => `<li>${n}</li>`).join('');
     cost();
-    $('mail').href = 'mailto:hello@example.com?subject=' + encodeURIComponent('Home plan: ' + describe()) + '&body=' + encodeURIComponent('Hello,\n\nI would like this home drawn up.\n\n' + describe() + '\n\nOpen the design:\n' + shareURL() + '\n');
+    $('mail').href = 'mailto:?subject=' + encodeURIComponent('Home plan: ' + describe()) + '&body=' + encodeURIComponent('Hello,\n\nI would like this home drawn up.\n\n' + describe() + '\n\nOpen the design:\n' + shareURL() + '\n');
   }
   function cost() {
     const r = parseFloat($('rate').value), a = plan.areas, tot = a.house + (plan.ext.garage && !plan.ext.garage.open ? a.garage : 0) + a.flatlet;
